@@ -1,0 +1,6 @@
+{
+  "name": "Cerdas Ceria",
+  "description": "Aplikasi belajar berhitung dan membaca interaktif untuk siswa kelas 1 sampai 3 SD lengkap dengan pelacakan progres perkembangan siswa.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

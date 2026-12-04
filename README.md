@@ -1,11 +1,31 @@
-<div align="center">
+# Cerdas Ceria — Belajar Berhitung & Membaca SD Kelas 1–3
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Aplikasi web edukasi interaktif berbahasa Indonesia untuk membantu siswa kelas 1, 2, dan 3 SD belajar **Berhitung** dan **Membaca** dengan simulator visual, suara pelafalan bahasa Indonesia, serta pencatatan progres perkembangan siswa.
 
-  <h1>Built with AI Studio</h2>
+## Fitur Utama
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+- **Berhitung Interaktif (Kelas 1–3 SD)**:
+  - **Kelas 1**: Mengenal & Menghitung Benda (1–20), Penjumlahan & Pengurangan Visual + Garis Bilangan.
+  - **Kelas 2**: Nilai Tempat (Ratusan, Puluhan, Satuan) & Perkalian Konsep Pengelompokan.
+  - **Kelas 3**: Perkalian & Pembagian Adil (Dot Matrix & Kotak Bagi) serta Pecahan Sederhana Interaktif.
+- **Membaca Interaktif (Kelas 1–3 SD)**:
+  - **Kelas 1**: Papan Huruf A–Z bersuara & Merangkai Suku Kata (`ba-bi-bu-be-bo`).
+  - **Kelas 2**: Membaca Kalimat Sorot Kata-demi-Kata & Susun Kalimat serta Ejaan `ng/ny`.
+  - **Kelas 3**: Cerita Pendek Bergambar dengan Pemahaman Bacaan & Latihan Kosakata Sinonim.
+- **Progres Perkembangan Siswa**:
+  - Multi-profil siswa (tersimpan otomatis di browser menggunakan `localStorage`).
+  - Pelacakan bintang, akurasi jawaban, tingkat penguasaan per topik, riwayat latihan, cetak rapor, serta ekspor/impor data JSON.
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## Menampilkan di GitHub Pages
 
-</div>
+1. Unggah seluruh kode proyek ini ke repositori GitHub Anda (branch `main`).
+2. Buka **Settings → Pages** di repositori GitHub Anda.
+3. Pada bagian **Build and deployment → Source**, pilih **GitHub Actions**.
+4. Setiap kali ada perubahan di branch `main`, workflow `.github/workflows/deploy.yml` akan otomatis membangun dan memublikasikan aplikasi ke GitHub Pages.
+
+## Menjalankan Secara Lokal
+
+```bash
+npm install
+npm run dev
+```
