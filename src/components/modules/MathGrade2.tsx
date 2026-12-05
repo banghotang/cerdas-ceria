@@ -446,7 +446,8 @@ function Grade2MultModule({
                   {Array.from({ length: perGroup }, (_, itemIdx) => (
                     <span
                       key={itemIdx}
-                      className="h-6 w-6 rounded-full border border-amber-600 bg-amber-400"
+                      className="animate-bob-3d h-6 w-6 rounded-full border border-amber-600 bg-radial-[at_30%_30%] from-yellow-200 via-amber-400 to-amber-600 shadow-xs"
+                      style={{ animationDelay: `${(itemIdx % 4) * 0.25}s` }}
                       aria-hidden="true"
                     />
                   ))}
@@ -573,7 +574,11 @@ function Grade2MultModule({
               <div className="mb-2 text-xs font-medium text-slate-500">Kotak {g + 1}</div>
               <div className="flex flex-wrap gap-1.5">
                 {Array.from({ length: q.perGroup }, (_, j) => (
-                  <span key={j} className="h-5 w-5 rounded-full bg-amber-400 border border-amber-600" />
+                  <span
+                    key={j}
+                    className="animate-bob-3d h-5 w-5 rounded-full border border-amber-600 bg-radial-[at_30%_30%] from-yellow-200 via-amber-400 to-amber-600 shadow-xs"
+                    style={{ animationDelay: `${(j % 4) * 0.25}s` }}
+                  />
                 ))}
               </div>
             </div>

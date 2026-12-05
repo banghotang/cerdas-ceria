@@ -54,13 +54,15 @@ function StoryIllustration({ src, title }: { src: string; title: string }) {
   }
 
   return (
-    <img
-      src={src}
-      alt={`Ilustrasi cerita: ${title}`}
-      referrerPolicy="no-referrer"
-      onError={() => setImgError(true)}
-      className="aspect-[4/3] w-full rounded-xl border border-slate-200 object-cover"
-    />
+    <div className="aspect-[4/3] w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-100 shadow-xs">
+      <img
+        src={src}
+        alt={`Ilustrasi 3D cerita: ${title}`}
+        referrerPolicy="no-referrer"
+        onError={() => setImgError(true)}
+        className="animate-sway-3d h-full w-full object-cover"
+      />
+    </div>
   );
 }
 

@@ -21,6 +21,38 @@
   font-variant-numeric: tabular-nums;
 }
 
+@keyframes sway3d {
+  0% {
+    transform: perspective(1000px) rotateY(-2.2deg) rotateX(1deg) rotateZ(-0.6deg) translateY(0px) scale(1.03);
+  }
+  50% {
+    transform: perspective(1000px) rotateY(2.2deg) rotateX(-1deg) rotateZ(0.6deg) translateY(-5px) scale(1.045);
+  }
+  100% {
+    transform: perspective(1000px) rotateY(-2.2deg) rotateX(1deg) rotateZ(-0.6deg) translateY(0px) scale(1.03);
+  }
+}
+
+@keyframes bob3d {
+  0%, 100% {
+    transform: translateY(0px) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(3deg);
+  }
+}
+
+.animate-sway-3d {
+  animation: sway3d 5.5s ease-in-out infinite;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.animate-bob-3d {
+  animation: bob3d 3.2s ease-in-out infinite;
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

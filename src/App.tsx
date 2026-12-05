@@ -48,13 +48,15 @@ function HeroIllustration() {
   }
 
   return (
-    <img
-      src={APP_MEDIA.heroClassroom}
-      alt="Ilustrasi siswa SD belajar membaca buku dan menyusun balok berhitung bersama"
-      referrerPolicy="no-referrer"
-      onError={() => setImgError(true)}
-      className="h-full min-h-[260px] w-full rounded-2xl border border-slate-200 object-cover lg:h-full"
-    />
+    <div className="h-full min-h-[260px] w-full overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 shadow-sm lg:h-full">
+      <img
+        src={APP_MEDIA.heroClassroom}
+        alt="Ilustrasi 3D siswa SD belajar membaca buku dan menyusun balok berhitung bersama"
+        referrerPolicy="no-referrer"
+        onError={() => setImgError(true)}
+        className="animate-sway-3d h-full min-h-[260px] w-full object-cover lg:h-full"
+      />
+    </div>
   );
 }
 

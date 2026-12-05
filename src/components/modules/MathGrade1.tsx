@@ -42,41 +42,68 @@ type ObjectTheme = 'apel' | 'kubus' | 'bintang';
 function VisualToken({ theme, active }: { theme: ObjectTheme; active: boolean }) {
   if (theme === 'apel') {
     return (
-      <svg viewBox="0 0 40 40" className="h-9 w-9" aria-hidden="true">
-        <path d="M20 9 C22 4, 26 4, 27 7" stroke="#15803d" strokeWidth="2.5" fill="none" strokeLinecap="round" />
+      <svg viewBox="0 0 44 44" className="animate-bob-3d h-10 w-10 drop-shadow-sm" aria-hidden="true">
+        <defs>
+          <radialGradient id={`apelGrad-${active ? 'on' : 'off'}`} cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stopColor={active ? '#fca5a5' : '#fee2e2'} />
+            <stop offset="55%" stopColor={active ? '#ef4444' : '#fca5a5'} />
+            <stop offset="100%" stopColor={active ? '#991b1b' : '#ef4444'} />
+          </radialGradient>
+        </defs>
+        <path d="M22 10 C24 4, 28 4, 30 7" stroke="#15803d" strokeWidth="2.5" fill="none" strokeLinecap="round" />
+        <ellipse cx="26" cy="9" rx="4" ry="2.2" fill="#22c55e" transform="rotate(-20 26 9)" />
         <path
-          d="M20 12 C13 10, 8 15, 9 23 C10 31, 15 35, 20 33 C25 35, 30 31, 31 23 C32 15, 27 10, 20 12 Z"
-          fill={active ? '#ef4444' : '#fca5a5'}
-          stroke={active ? '#b91c1c' : '#ef4444'}
+          d="M22 13 C14 11, 8 17, 9 25 C10 34, 16 38, 22 36 C28 38, 34 34, 35 25 C36 17, 30 11, 22 13 Z"
+          fill={`url(#apelGrad-${active ? 'on' : 'off'})`}
+          stroke={active ? '#991b1b' : '#dc2626'}
           strokeWidth="1.5"
         />
+        <ellipse cx="16.5" cy="20" rx="2.4" ry="4" fill="#ffffff" fillOpacity="0.45" transform="rotate(-18 16.5 20)" />
       </svg>
     );
   }
   if (theme === 'bintang') {
     return (
-      <svg viewBox="0 0 40 40" className="h-9 w-9" aria-hidden="true">
+      <svg viewBox="0 0 44 44" className="animate-bob-3d h-10 w-10 drop-shadow-sm" aria-hidden="true">
+        <defs>
+          <linearGradient id={`starGrad-${active ? 'on' : 'off'}`} x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor={active ? '#fef08a' : '#fef9c3'} />
+            <stop offset="55%" stopColor={active ? '#f59e0b' : '#fde68a'} />
+            <stop offset="100%" stopColor={active ? '#b45309' : '#f59e0b'} />
+          </linearGradient>
+        </defs>
         <polygon
-          points="20,4 24.5,14.5 36,15.5 27,23 29.8,34.5 20,28.5 10.2,34.5 13,23 4,15.5 15.5,14.5"
-          fill={active ? '#f59e0b' : '#fde68a'}
-          stroke={active ? '#b45309' : '#f59e0b'}
-          strokeWidth="1.5"
+          points="22,5 26.8,15.8 38.5,17 29.5,24.8 32.3,36.5 22,30.2 11.7,36.5 14.5,24.8 5.5,17 17.2,15.8"
+          fill={`url(#starGrad-${active ? 'on' : 'off'})`}
+          stroke={active ? '#92400e' : '#d97706'}
+          strokeWidth="1.6"
           strokeLinejoin="round"
         />
       </svg>
     );
   }
   return (
-    <svg viewBox="0 0 40 40" className="h-9 w-9" aria-hidden="true">
-      <rect
-        x="7"
-        y="7"
-        width="26"
-        height="26"
-        rx="6"
+    <svg viewBox="0 0 44 44" className="animate-bob-3d h-10 w-10 drop-shadow-sm" aria-hidden="true">
+      <polygon
+        points="22,6 36,13 22,20 8,13"
+        fill={active ? '#38bdf8' : '#e0f2fe'}
+        stroke={active ? '#0369a1' : '#38bdf8'}
+        strokeWidth="1.4"
+        strokeLinejoin="round"
+      />
+      <polygon
+        points="8,13 22,20 22,36 8,29"
         fill={active ? '#0284c7' : '#bae6fd'}
         stroke={active ? '#0369a1' : '#38bdf8'}
-        strokeWidth="1.5"
+        strokeWidth="1.4"
+        strokeLinejoin="round"
+      />
+      <polygon
+        points="36,13 22,20 22,36 36,29"
+        fill={active ? '#0369a1' : '#7dd3fc'}
+        stroke={active ? '#075985' : '#38bdf8'}
+        strokeWidth="1.4"
+        strokeLinejoin="round"
       />
     </svg>
   );

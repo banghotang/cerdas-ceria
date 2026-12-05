@@ -93,7 +93,8 @@ function DivisionModule({
                   {Array.from({ length: perBox }, (_, i) => (
                     <span
                       key={i}
-                      className="h-5 w-5 rounded-full border border-sky-700 bg-sky-500"
+                      className="animate-bob-3d h-5 w-5 rounded-full border border-sky-700 bg-radial-[at_30%_30%] from-sky-200 via-sky-500 to-sky-700 shadow-xs"
+                      style={{ animationDelay: `${(i % 4) * 0.25}s` }}
                       aria-hidden="true"
                     />
                   ))}
