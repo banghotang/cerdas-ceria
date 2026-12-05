@@ -2,26 +2,17 @@
 
 Aplikasi web edukasi interaktif berbahasa Indonesia untuk membantu siswa kelas 1, 2, dan 3 SD belajar **Berhitung** dan **Membaca** dengan simulator visual, suara pelafalan bahasa Indonesia, serta pencatatan progres perkembangan siswa.
 
-## Fitur Utama
+## Menampilkan di GitHub Pages (Penting agar tidak blank putih)
 
-- **Berhitung Interaktif (Kelas 1–3 SD)**:
-  - **Kelas 1**: Mengenal & Menghitung Benda (1–20), Penjumlahan & Pengurangan Visual + Garis Bilangan.
-  - **Kelas 2**: Nilai Tempat (Ratusan, Puluhan, Satuan) & Perkalian Konsep Pengelompokan.
-  - **Kelas 3**: Perkalian & Pembagian Adil (Dot Matrix & Kotak Bagi) serta Pecahan Sederhana Interaktif.
-- **Membaca Interaktif (Kelas 1–3 SD)**:
-  - **Kelas 1**: Papan Huruf A–Z bersuara & Merangkai Suku Kata (`ba-bi-bu-be-bo`).
-  - **Kelas 2**: Membaca Kalimat Sorot Kata-demi-Kata & Susun Kalimat serta Ejaan `ng/ny`.
-  - **Kelas 3**: Cerita Pendek Bergambar dengan Pemahaman Bacaan & Latihan Kosakata Sinonim.
-- **Progres Perkembangan Siswa**:
-  - Multi-profil siswa (tersimpan otomatis di browser menggunakan `localStorage`).
-  - Pelacakan bintang, akurasi jawaban, tingkat penguasaan per topik, riwayat latihan, cetak rapor, serta ekspor/impor data JSON.
+Aplikasi ini menggunakan React + Vite sehingga **harus di-build terlebih dahulu** sebelum tampil di GitHub Pages. Jika GitHub Pages masih diatur ke *Deploy from a branch (`main / root`)*, browser hanya akan membuka `index.html` mentah dan halaman tampak putih kosong.
 
-## Menampilkan di GitHub Pages
+Ikuti langkah berikut di repositori GitHub Anda:
 
-1. Unggah seluruh kode proyek ini ke repositori GitHub Anda (branch `main`).
-2. Buka **Settings → Pages** di repositori GitHub Anda.
-3. Pada bagian **Build and deployment → Source**, pilih **GitHub Actions**.
-4. Setiap kali ada perubahan di branch `main`, workflow `.github/workflows/deploy.yml` akan otomatis membangun dan memublikasikan aplikasi ke GitHub Pages.
+1. Pastikan seluruh file proyek (termasuk folder `.github/workflows/deploy.yml`) sudah di-push ke branch `main` atau `master`.
+2. Buka tab **Settings → Pages** di repositori GitHub Anda.
+3. Pada bagian **Build and deployment → Source**, ubah dari *Deploy from a branch* menjadi **GitHub Actions**.
+4. Buka tab **Actions** di repositori Anda, lalu jalankan atau tunggu workflow **Deploy Cerdas Ceria to GitHub Pages** selesai (`✓`).
+5. Setelah hijau/selesai, klik tautan **Visit site** — aplikasi akan tampil penuh di `https://<username>.github.io/<nama-repo>/`.
 
 ## Menjalankan Secara Lokal
 
