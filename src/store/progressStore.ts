@@ -38,8 +38,20 @@ export function loadStudents(): StudentProfile[] {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed) && parsed.length > 0) {
-        return parsed;
+      if (Array.isArray(parsed)) {
+        const valid = parsed.filter(
+          (item): item is StudentProfile =>
+            Boolean(item) &&
+            typeof item.id === 'string' &&
+            typeof item.name === 'string' &&
+            (item.grade === 1 || item.grade === 2 || item.grade === 3) &&
+            typeof item.moduleProgress === 'object' &&
+            Array.isArray(item.history) &&
+            Array.isArray(item.activeDays)
+        );
+        if (valid.length > 0) {
+          return valid;
+        }
       }
     }
   } catch {

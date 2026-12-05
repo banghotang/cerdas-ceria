@@ -3,7 +3,7 @@ import { CheckCircle2, Volume2, XCircle } from 'lucide-react';
 import { ModuleId } from '../../types/learning';
 import { calculateStars } from '../../store/progressStore';
 import { playFeedbackTone, speakIndonesian } from '../../utils/audio';
-import { PracticeSummaryCard } from './ModuleScaffold';
+import { PracticeSummaryCard, SpeakQuestionButton } from './ModuleScaffold';
 
 interface Grade3MathProps {
   moduleId: 'math-3-div' | 'math-3-fraction';
@@ -236,8 +236,15 @@ function DivisionModule({
       </div>
 
       <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 lg:col-span-5">
-        <div className="font-display text-2xl font-bold text-slate-900 tabular-nums">
-          {q.total} ÷ {q.boxes} = ?
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="font-display text-2xl font-bold text-slate-900 tabular-nums">
+            {q.total} ÷ {q.boxes} = ?
+          </div>
+          <SpeakQuestionButton
+            text={`${q.total} buku dibagikan sama rata ke ${q.boxes} siswa. Berapa buku yang diterima setiap siswa?`}
+            soundEnabled={soundEnabled}
+            accent="sky"
+          />
         </div>
         <div className="grid grid-cols-2 gap-3">
           {q.options.map((opt) => (
@@ -506,6 +513,13 @@ function FractionModule({
           Ketuk potongan kue di sebelah kiri untuk menunjukkan pecahan{' '}
           <strong className="text-slate-900">{q.label}</strong>.
         </p>
+
+        <SpeakQuestionButton
+          text={`Warnai pecahan ${q.label} pada kue lingkaran di layar.`}
+          soundEnabled={soundEnabled}
+          accent="sky"
+          className="w-full"
+        />
 
         <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-700 tabular-nums">
           Terwarnai saat ini: <strong>{practiceShaded.length}</strong> dari <strong>{q.den}</strong> bagian

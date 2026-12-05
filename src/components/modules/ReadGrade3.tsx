@@ -4,7 +4,7 @@ import { STORY_LESSONS, VOCAB_QUESTIONS } from '../../data/curriculum';
 import { ModuleId } from '../../types/learning';
 import { calculateStars } from '../../store/progressStore';
 import { playFeedbackTone, speakIndonesian } from '../../utils/audio';
-import { PracticeSummaryCard } from './ModuleScaffold';
+import { PracticeSummaryCard, SpeakQuestionButton } from './ModuleScaffold';
 
 interface Grade3ReadProps {
   moduleId: 'read-3-stories' | 'read-3-vocab';
@@ -216,11 +216,25 @@ function StoriesModule({
             <p key={i}>{p}</p>
           ))}
         </div>
+        <SpeakQuestionButton
+          text={`${story.title}. ${story.paragraphs.join(' ')}`}
+          soundEnabled={soundEnabled}
+          accent="emerald"
+          label="Bacakan Cerita"
+          className="w-full sm:w-auto"
+        />
       </div>
 
       <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 lg:col-span-6">
-        <div className="text-xs font-semibold text-slate-500 tabular-nums">
-          Pertanyaan {qIndex + 1} dari {story.questions.length}
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="text-xs font-semibold text-slate-500 tabular-nums">
+            Pertanyaan {qIndex + 1} dari {story.questions.length}
+          </div>
+          <SpeakQuestionButton
+            text={`${q.question} Pilihannya: ${q.options.join(', ')}.`}
+            soundEnabled={soundEnabled}
+            accent="emerald"
+          />
         </div>
         <h3 className="font-display text-xl font-bold text-slate-900">{q.question}</h3>
 
@@ -399,6 +413,12 @@ function VocabModule({
           <span className="capitalize text-emerald-600">"{q.word}"</span>?
         </h2>
         <p className="mt-2 text-sm text-slate-600">Arti kata: {q.meaning}</p>
+        <SpeakQuestionButton
+          text={`Apa ${q.mode === 'sinonim' ? 'persamaan kata' : 'lawan kata'} dari ${q.word}? Arti kata: ${q.meaning}.`}
+          soundEnabled={soundEnabled}
+          accent="emerald"
+          className="mt-5 w-full sm:w-auto"
+        />
       </div>
 
       <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 lg:col-span-5">

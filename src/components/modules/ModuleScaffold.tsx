@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowLeft, Award, BookOpen, Calculator, RotateCcw, Star, Volume2, VolumeX } from 'lucide-react';
 import { ModuleMeta } from '../../types/learning';
+import { speakIndonesian } from '../../utils/audio';
 
 interface ModuleScaffoldProps {
   meta: ModuleMeta;
@@ -204,5 +205,46 @@ export function PracticeSummaryCard({
         </button>
       </div>
     </div>
+  );
+}
+
+interface SpeakQuestionButtonProps {
+  text: string;
+  soundEnabled: boolean;
+  accent?: 'sky' | 'emerald';
+  label?: string;
+  className?: string;
+}
+
+export function SpeakQuestionButton({
+  text,
+  soundEnabled,
+  accent = 'sky',
+  label = 'Bacakan Soal',
+  className = '',
+}: SpeakQuestionButtonProps) {
+  return (
+    <button
+      type="button"
+      disabled={!soundEnabled}
+      onClick={() => speakIndonesian(text, soundEnabled)}
+      className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border px-4 py-2 text-sm font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 ${
+        !soundEnabled
+          ? 'cursor-not-allowed border-slate-200 bg-slate-100 text-slate-400'
+          : accent === 'emerald'
+            ? 'border-emerald-200 bg-emerald-50 text-emerald-900 hover:bg-emerald-100 focus-visible:outline-emerald-600'
+            : 'border-sky-200 bg-sky-50 text-sky-900 hover:bg-sky-100 focus-visible:outline-sky-600'
+      } ${className}`}
+    >
+      {soundEnabled ? (
+        <Volume2
+          className={`h-4 w-4 shrink-0 ${accent === 'emerald' ? 'text-emerald-700' : 'text-sky-700'}`}
+          aria-hidden="true"
+        />
+      ) : (
+        <VolumeX className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
+      )}
+      <span>{soundEnabled ? label : `${label} (Suara Mati)`}</span>
+    </button>
   );
 }

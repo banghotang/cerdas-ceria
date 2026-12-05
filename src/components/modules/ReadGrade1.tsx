@@ -4,7 +4,7 @@ import { ALPHABET_DATA, SYLLABLE_WORDS } from '../../data/curriculum';
 import { ModuleId } from '../../types/learning';
 import { calculateStars } from '../../store/progressStore';
 import { playFeedbackTone, speakIndonesian } from '../../utils/audio';
-import { PracticeSummaryCard } from './ModuleScaffold';
+import { PracticeSummaryCard, SpeakQuestionButton } from './ModuleScaffold';
 
 interface Grade1ReadProps {
   moduleId: 'read-1-letters' | 'read-1-syllables';
@@ -233,16 +233,13 @@ function LettersModule({
           Kata lengkapnya adalah <strong>{q.word}</strong>. Dengarkan bunyi awalnya lalu pilih huruf yang tepat.
         </p>
 
-        <button
-          type="button"
-          onClick={() =>
-            speakIndonesian(`Huruf apakah yang mengawali kata ${q.word}?`, soundEnabled)
-          }
-          className="mt-5 inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100"
-        >
-          <Volume2 className="h-4 w-4 text-emerald-600" aria-hidden="true" />
-          <span>Dengarkan Kata "{q.word}"</span>
-        </button>
+        <SpeakQuestionButton
+          text={`Huruf apakah yang mengawali kata ${q.word}?`}
+          soundEnabled={soundEnabled}
+          accent="emerald"
+          label={`Bacakan Soal (${q.word})`}
+          className="mt-5 w-full sm:w-auto"
+        />
       </div>
 
       <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 lg:col-span-5">
@@ -514,7 +511,14 @@ function SyllablesModule({
       </div>
 
       <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 lg:col-span-5">
-        <div className="text-sm font-semibold text-slate-800">Pilih Suku Kata Pelengkap</div>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="text-sm font-semibold text-slate-800">Pilih Suku Kata Pelengkap</div>
+          <SpeakQuestionButton
+            text={`Lengkapi suku kata yang hilang. Petunjuknya: ${q.clue}. Suku kata pertama adalah ${q.part1}.`}
+            soundEnabled={soundEnabled}
+            accent="emerald"
+          />
+        </div>
         <div className="grid grid-cols-2 gap-3">
           {q.options.map((opt) => (
             <button

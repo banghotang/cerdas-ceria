@@ -3,7 +3,7 @@ import { CheckCircle2, Minus, Plus, Volume2, XCircle } from 'lucide-react';
 import { ModuleId } from '../../types/learning';
 import { calculateStars } from '../../store/progressStore';
 import { playFeedbackTone, speakIndonesian } from '../../utils/audio';
-import { PracticeSummaryCard } from './ModuleScaffold';
+import { PracticeSummaryCard, SpeakQuestionButton } from './ModuleScaffold';
 
 interface Grade2MathProps {
   moduleId: 'math-2-place' | 'math-2-mult';
@@ -302,6 +302,13 @@ function PlaceValueModule({
               </p>
             </div>
 
+            <SpeakQuestionButton
+              text={`Susun angka ${targetNum}, dibaca ${spellIndonesianThreeDigit(targetNum)}, menggunakan balok ratusan, puluhan, dan satuan.`}
+              soundEnabled={soundEnabled}
+              accent="sky"
+              className="w-full"
+            />
+
             <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
               <div className="text-xs text-slate-500">Nilai Balokmu Sekarang</div>
               <div className="mt-1 font-display text-3xl font-extrabold text-slate-900 tabular-nums">
@@ -575,8 +582,15 @@ function Grade2MultModule({
       </div>
 
       <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 lg:col-span-5">
-        <div className="font-display text-2xl font-bold text-slate-900 tabular-nums">
-          {q.groups} × {q.perGroup} = ?
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="font-display text-2xl font-bold text-slate-900 tabular-nums">
+            {q.groups} × {q.perGroup} = ?
+          </div>
+          <SpeakQuestionButton
+            text={`Ada ${q.groups} kotak, masing-masing berisi ${q.perGroup} jeruk. Berapa jumlah seluruhnya?`}
+            soundEnabled={soundEnabled}
+            accent="sky"
+          />
         </div>
         <div className="grid grid-cols-2 gap-3">
           {q.options.map((opt) => (

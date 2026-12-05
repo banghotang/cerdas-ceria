@@ -4,7 +4,7 @@ import { DIGRAPH_ITEMS, SENTENCE_LESSONS } from '../../data/curriculum';
 import { ModuleId } from '../../types/learning';
 import { calculateStars } from '../../store/progressStore';
 import { playFeedbackTone, speakIndonesian } from '../../utils/audio';
-import { PracticeSummaryCard } from './ModuleScaffold';
+import { PracticeSummaryCard, SpeakQuestionButton } from './ModuleScaffold';
 
 interface Grade2ReadProps {
   moduleId: 'read-2-sentences' | 'read-2-digraphs';
@@ -265,7 +265,14 @@ function SentencesModule({
       </div>
 
       <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 lg:col-span-5">
-        <div className="text-sm font-semibold text-slate-800">Pilihan Kata</div>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="text-sm font-semibold text-slate-800">Pilihan Kata</div>
+          <SpeakQuestionButton
+            text={`Susun kata-kata acak berikut menjadi kalimat yang benar. Pilihan katanya adalah: ${q.scrambled.join(', ')}.`}
+            soundEnabled={soundEnabled}
+            accent="emerald"
+          />
+        </div>
         <div className="flex flex-wrap gap-2.5">
           {q.scrambled.map((word, idx) => {
             const used = builtWords.includes(idx);
@@ -513,7 +520,14 @@ function DigraphsModule({
       </div>
 
       <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 lg:col-span-5">
-        <div className="text-sm font-semibold text-slate-800">Pilih Gabungan Huruf</div>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="text-sm font-semibold text-slate-800">Pilih Gabungan Huruf</div>
+          <SpeakQuestionButton
+            text={`Lengkapi kata dengan gabungan konsonan yang tepat. Petunjuknya: ${q.clue}.`}
+            soundEnabled={soundEnabled}
+            accent="emerald"
+          />
+        </div>
         <div className="grid grid-cols-2 gap-3">
           {['ng', 'ny', 'sy', 'kh'].map((opt) => (
             <button

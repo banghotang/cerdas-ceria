@@ -3,7 +3,7 @@ import { CheckCircle2, Minus, Plus, RotateCcw, Volume2, XCircle } from 'lucide-r
 import { ModuleId } from '../../types/learning';
 import { calculateStars } from '../../store/progressStore';
 import { playFeedbackTone, speakIndonesian } from '../../utils/audio';
-import { PracticeSummaryCard } from './ModuleScaffold';
+import { PracticeSummaryCard, SpeakQuestionButton } from './ModuleScaffold';
 
 const NUMBER_WORDS: Record<number, string> = {
   0: 'nol',
@@ -395,19 +395,12 @@ function CountExploreOrPractice({
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={() =>
-            speakIndonesian(
-              `Ketuk tepat ${currentQ.target} ${currentQ.itemLabel} di papan.`,
-              soundEnabled
-            )
-          }
-          className="inline-flex min-h-[40px] items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100"
-        >
-          <Volume2 className="h-4 w-4 text-sky-600" aria-hidden="true" />
-          <span>Bacakan Soal</span>
-        </button>
+        <SpeakQuestionButton
+          text={`Ketuk tepat ${currentQ.target} ${currentQ.itemLabel} di papan.`}
+          soundEnabled={soundEnabled}
+          accent="sky"
+          className="w-full sm:w-auto"
+        />
 
         {feedback !== 'idle' && (
           <div
@@ -782,21 +775,13 @@ function AddSubExploreOrPractice({
       </div>
 
       <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 lg:col-span-5">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="font-display text-lg font-bold text-slate-900">Pilih Jawaban Benar</h2>
-          <button
-            type="button"
-            onClick={() =>
-              speakIndonesian(
-                `Berapa hasil ${q.a} ${q.op === '+' ? 'ditambah' : 'dikurangi'} ${q.b}?`,
-                soundEnabled
-              )
-            }
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
-          >
-            <Volume2 className="h-4 w-4 text-sky-600" aria-hidden="true" />
-            <span>Suara</span>
-          </button>
+          <SpeakQuestionButton
+            text={`Berapa hasil ${q.a} ${q.op === '+' ? 'ditambah' : 'dikurangi'} ${q.b}?`}
+            soundEnabled={soundEnabled}
+            accent="sky"
+          />
         </div>
 
         <div className="grid grid-cols-2 gap-3">
