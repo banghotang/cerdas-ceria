@@ -42,6 +42,39 @@
   }
 }
 
+@keyframes letterFloat3d {
+  0%, 100% {
+    transform: perspective(700px) rotateY(-10deg) rotateX(5deg) translateY(0px) rotateZ(-2deg);
+  }
+  50% {
+    transform: perspective(700px) rotateY(10deg) rotateX(-4deg) translateY(-7px) rotateZ(2deg);
+  }
+}
+
+@keyframes letterTileSway {
+  0%, 100% {
+    transform: perspective(500px) rotateY(-4deg) translateY(0px) rotateZ(-1.2deg);
+  }
+  50% {
+    transform: perspective(500px) rotateY(4deg) translateY(-3px) rotateZ(1.2deg);
+  }
+}
+
+@keyframes letterHop3d {
+  0% {
+    transform: perspective(700px) scale(1) rotateY(0deg) translateY(0px);
+  }
+  35% {
+    transform: perspective(700px) scale(1.14) rotateY(180deg) translateY(-12px);
+  }
+  70% {
+    transform: perspective(700px) scale(1.06) rotateY(360deg) translateY(-4px);
+  }
+  100% {
+    transform: perspective(700px) scale(1) rotateY(360deg) translateY(0px);
+  }
+}
+
 .animate-sway-3d {
   animation: sway3d 5.5s ease-in-out infinite;
   transform-style: preserve-3d;
@@ -50,6 +83,24 @@
 
 .animate-bob-3d {
   animation: bob3d 3.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-letter-3d {
+  animation: letterFloat3d 3.8s ease-in-out infinite;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.animate-letter-tile {
+  animation: letterTileSway 3.4s ease-in-out infinite;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.animate-letter-hop {
+  animation: letterHop3d 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transform-style: preserve-3d;
   will-change: transform;
 }
 

@@ -5,6 +5,7 @@ import { ModuleId } from '../../types/learning';
 import { calculateStars } from '../../store/progressStore';
 import { playFeedbackTone, speakIndonesian } from '../../utils/audio';
 import { PracticeSummaryCard, SpeakQuestionButton } from './ModuleScaffold';
+import { Letter3DArtwork, pickLetterPalette } from './LetterBlock3D';
 
 interface Grade2ReadProps {
   moduleId: 'read-2-sentences' | 'read-2-digraphs';
@@ -432,15 +433,15 @@ function DigraphsModule({
         <div className="space-y-5 rounded-2xl border border-slate-200 bg-white p-6 lg:col-span-5">
           <div>
             <div className="text-xs font-semibold text-slate-500">Pemenggalan Suku Kata</div>
-            <div className="mt-2 flex flex-wrap gap-2">
+            <div className="mt-2 flex flex-wrap gap-2.5">
               {selected.syllables.map((syl, idx) => (
                 <button
                   key={idx}
                   type="button"
                   onClick={() => speakIndonesian(syl, soundEnabled, 0.8)}
-                  className="min-h-[48px] rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2 font-display text-2xl font-bold text-emerald-900 hover:bg-emerald-100"
+                  className="flex min-h-[64px] items-center justify-center rounded-2xl border border-emerald-200 bg-gradient-to-b from-emerald-50 to-emerald-100 px-3 py-1 shadow-[0_4px_0_0_#6ee7b7] hover:-translate-y-0.5 transition-transform"
                 >
-                  {syl}
+                  <Letter3DArtwork text={syl} palette={pickLetterPalette(idx)} size="sm" delaySeconds={idx * 0.25} />
                 </button>
               ))}
             </div>
@@ -529,23 +530,28 @@ function DigraphsModule({
           />
         </div>
         <div className="grid grid-cols-2 gap-3">
-          {['ng', 'ny', 'sy', 'kh'].map((opt) => (
+          {['ng', 'ny', 'sy', 'kh'].map((opt, idx) => (
             <button
               key={opt}
               type="button"
               disabled={picked !== null}
               onClick={() => pickDigraph(opt)}
-              className={`min-h-[54px] rounded-xl border font-display text-2xl font-bold transition-colors ${
+              className={`flex min-h-[76px] items-center justify-center rounded-2xl border transition-all ${
                 picked === null
-                  ? 'border-slate-200 bg-white text-slate-900 hover:border-emerald-500'
+                  ? 'border-slate-200 bg-gradient-to-b from-white to-slate-50 shadow-[0_5px_0_0_rgba(148,163,184,0.3)] hover:-translate-y-0.5 hover:border-emerald-500'
                   : opt === q.answer
-                    ? 'border-emerald-500 bg-emerald-50 text-emerald-800'
+                    ? 'border-emerald-500 bg-emerald-50 shadow-[0_4px_0_0_#10b981]'
                     : picked === opt
-                      ? 'border-rose-400 bg-rose-50 text-rose-800'
-                      : 'border-slate-200 bg-white text-slate-400'
+                      ? 'border-rose-400 bg-rose-50'
+                      : 'border-slate-200 bg-white opacity-50'
               }`}
             >
-              {opt}
+              <Letter3DArtwork
+                text={opt}
+                palette={picked !== null && opt === q.answer ? 'emerald' : pickLetterPalette(idx)}
+                size="md"
+                delaySeconds={idx * 0.25}
+              />
             </button>
           ))}
         </div>

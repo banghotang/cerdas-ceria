@@ -5,6 +5,7 @@ import { ModuleId } from '../../types/learning';
 import { calculateStars } from '../../store/progressStore';
 import { playFeedbackTone, speakIndonesian } from '../../utils/audio';
 import { PracticeSummaryCard, SpeakQuestionButton } from './ModuleScaffold';
+import { Letter3DArtwork, LetterBlockButton, pickLetterPalette } from './LetterBlock3D';
 
 interface Grade1ReadProps {
   moduleId: 'read-1-letters' | 'read-1-syllables';
@@ -49,6 +50,15 @@ function LettersModule({
 }: Omit<Grade1ReadProps, 'moduleId'>) {
   const [filter, setFilter] = useState<'all' | 'vowel'>('all');
   const [activeLetter, setActiveLetter] = useState(ALPHABET_DATA[0]);
+  const [isHopping, setIsHopping] = useState(false);
+
+  const triggerHop = () => {
+    setIsHopping(false);
+    window.requestAnimationFrame(() => {
+      setIsHopping(true);
+    });
+    window.setTimeout(() => setIsHopping(false), 720);
+  };
 
   const questions = useMemo(
     () => [
@@ -104,35 +114,25 @@ function LettersModule({
             </div>
           </div>
 
-          <div className="grid grid-cols-5 gap-2.5 sm:grid-cols-7">
-            {visibleLetters.map((item) => {
+          <div className="grid grid-cols-4 gap-2.5 sm:grid-cols-6">
+            {visibleLetters.map((item, idx) => {
               const isSelected = activeLetter.letter === item.letter;
               return (
-                <button
+                <LetterBlockButton
                   key={item.letter}
-                  type="button"
+                  letter={item.letter}
+                  subLabel={item.letter.toLowerCase()}
+                  palette={pickLetterPalette(idx, item.isVowel)}
+                  selected={isSelected}
+                  delaySeconds={(idx % 6) * 0.25}
+                  ariaLabel={`Huruf ${item.letter}, contoh ${item.word}`}
                   onClick={() => {
                     setActiveLetter(item);
+                    triggerHop();
                     playFeedbackTone('tap', soundEnabled);
                     speakIndonesian(`Huruf ${item.letter}. ${item.word}.`, soundEnabled);
                   }}
-                  className={`flex min-h-[56px] flex-col items-center justify-center rounded-xl border font-display text-xl font-bold transition-all ${
-                    isSelected
-                      ? 'border-emerald-600 bg-emerald-600 text-white shadow-xs'
-                      : item.isVowel
-                        ? 'border-emerald-200 bg-emerald-50 text-emerald-900 hover:border-emerald-400'
-                        : 'border-slate-200 bg-slate-50 text-slate-800 hover:border-emerald-300 hover:bg-white'
-                  }`}
-                >
-                  <span>{item.letter}</span>
-                  <span
-                    className={`text-[10px] font-medium ${
-                      isSelected ? 'text-emerald-100' : 'text-slate-500'
-                    }`}
-                  >
-                    {item.letter.toLowerCase()}
-                  </span>
-                </button>
+                />
               );
             })}
           </div>
@@ -143,18 +143,36 @@ function LettersModule({
             <span className="text-xs font-semibold text-slate-500">
               {activeLetter.isVowel ? 'Huruf Vokal (Bunyi Hidup)' : 'Huruf Konsonan (Bunyi Mati)'}
             </span>
+            <span className="text-xs font-medium text-emerald-700">Ketuk huruf 3D</span>
           </div>
 
-          <div className="flex items-center gap-5 rounded-xl border border-slate-200 bg-slate-50 p-5">
-            <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-emerald-600 font-display text-5xl font-extrabold text-white">
-              {activeLetter.letter}
-            </div>
-            <div>
-              <div className="font-display text-2xl font-bold text-slate-900">
+          <div className="flex flex-col items-center gap-4 rounded-2xl border border-slate-200 bg-gradient-to-b from-slate-50 to-emerald-50/40 p-5 sm:flex-row">
+            <button
+              type="button"
+              onClick={() => {
+                triggerHop();
+                playFeedbackTone('tap', soundEnabled);
+                speakIndonesian(`Huruf ${activeLetter.letter}. ${activeLetter.word}.`, soundEnabled);
+              }}
+              aria-label={`Putar dan ucapkan huruf ${activeLetter.letter}`}
+              className="flex shrink-0 cursor-pointer items-center justify-center rounded-2xl p-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
+            >
+              <Letter3DArtwork
+                text={activeLetter.letter}
+                palette={activeLetter.isVowel ? 'amber' : 'emerald'}
+                size="lg"
+                hopping={isHopping}
+              />
+            </button>
+            <div className="text-center sm:text-left">
+              <div className="font-display text-3xl font-extrabold text-slate-900">
                 {activeLetter.word}
               </div>
-              <div className="mt-1 font-mono text-sm text-emerald-700">
+              <div className="mt-1 font-mono text-sm font-semibold text-emerald-700">
                 {activeLetter.syllables}
+              </div>
+              <div className="mt-1 text-xs text-slate-500">
+                Huruf kecil: <strong className="font-display text-sm text-slate-800">{activeLetter.letter.toLowerCase()}</strong>
               </div>
             </div>
           </div>
@@ -245,23 +263,28 @@ function LettersModule({
       <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 lg:col-span-5">
         <div className="text-sm font-semibold text-slate-800">Pilih Huruf Awal</div>
         <div className="grid grid-cols-2 gap-3">
-          {q.options.map((opt) => (
+          {q.options.map((opt, idx) => (
             <button
               key={opt}
               type="button"
               disabled={picked !== null}
               onClick={() => pickOption(opt)}
-              className={`min-h-[64px] rounded-xl border font-display text-3xl font-extrabold transition-colors ${
+              className={`flex min-h-[82px] items-center justify-center rounded-2xl border transition-all ${
                 picked === null
-                  ? 'border-slate-200 bg-white text-slate-900 hover:border-emerald-500'
+                  ? 'border-slate-200 bg-gradient-to-b from-white to-slate-50 shadow-[0_5px_0_0_rgba(148,163,184,0.3)] hover:-translate-y-0.5 hover:border-emerald-500'
                   : opt === q.target
-                    ? 'border-emerald-500 bg-emerald-50 text-emerald-800'
+                    ? 'border-emerald-500 bg-emerald-50 shadow-[0_4px_0_0_#10b981]'
                     : picked === opt
-                      ? 'border-rose-400 bg-rose-50 text-rose-800'
-                      : 'border-slate-200 bg-white text-slate-400'
+                      ? 'border-rose-400 bg-rose-50'
+                      : 'border-slate-200 bg-white opacity-50'
               }`}
             >
-              {opt}
+              <Letter3DArtwork
+                text={opt}
+                palette={picked !== null && opt === q.target ? 'emerald' : pickLetterPalette(idx)}
+                size="md"
+                delaySeconds={idx * 0.25}
+              />
             </button>
           ))}
         </div>
@@ -332,65 +355,59 @@ function SyllablesModule({
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-3 rounded-xl border border-slate-200 bg-slate-50 p-5">
-            <span className="flex h-16 w-16 items-center justify-center rounded-xl border border-slate-300 bg-white font-display text-3xl font-bold text-slate-900">
-              {cons}
-            </span>
+          <div className="flex flex-wrap items-center justify-center gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-5">
+            <div className="flex h-20 w-20 items-center justify-center rounded-2xl border border-slate-200 bg-white shadow-xs">
+              <Letter3DArtwork text={cons} palette="sky" size="md" delaySeconds={0} />
+            </div>
             <span className="font-display text-2xl font-bold text-slate-400">+</span>
-            <span className="flex h-16 w-16 items-center justify-center rounded-xl border border-slate-300 bg-white font-display text-3xl font-bold text-emerald-700">
-              {vow}
-            </span>
+            <div className="flex h-20 w-20 items-center justify-center rounded-2xl border border-slate-200 bg-white shadow-xs">
+              <Letter3DArtwork text={vow} palette="amber" size="md" delaySeconds={0.35} />
+            </div>
             <span className="font-display text-2xl font-bold text-slate-400">=</span>
             <button
               type="button"
               onClick={() => speakIndonesian(syllable, soundEnabled, 0.85)}
-              className="flex min-h-[64px] items-center gap-2 rounded-xl bg-emerald-600 px-6 font-display text-4xl font-extrabold text-white hover:bg-emerald-700"
+              className="flex min-h-[84px] items-center gap-2 rounded-2xl border border-emerald-500 bg-gradient-to-b from-emerald-50 to-emerald-100 px-5 shadow-[0_5px_0_0_#059669] transition-transform active:translate-y-1"
             >
-              <span>{syllable}</span>
-              <Volume2 className="h-5 w-5" aria-hidden="true" />
+              <Letter3DArtwork text={syllable} palette="emerald" size="md" delaySeconds={0.15} />
+              <Volume2 className="h-5 w-5 text-emerald-700" aria-hidden="true" />
             </button>
           </div>
 
           <div className="space-y-3">
-            <div className="text-xs font-semibold text-slate-500">Pilih Konsonan</div>
-            <div className="grid grid-cols-4 gap-2 sm:grid-cols-8">
-              {consonants.map((c) => (
-                <button
+            <div className="text-xs font-semibold text-slate-500">Pilih Konsonan 3D</div>
+            <div className="grid grid-cols-4 gap-2.5">
+              {consonants.map((c, idx) => (
+                <LetterBlockButton
                   key={c}
-                  type="button"
+                  letter={c}
+                  palette={pickLetterPalette(idx)}
+                  selected={cons === c}
+                  delaySeconds={idx * 0.2}
                   onClick={() => {
                     setCons(c);
+                    playFeedbackTone('tap', soundEnabled);
                     speakIndonesian(`${c}${vow}`, soundEnabled, 0.85);
                   }}
-                  className={`min-h-[44px] rounded-xl border font-display text-lg font-bold ${
-                    cons === c
-                      ? 'border-emerald-600 bg-emerald-50 text-emerald-800'
-                      : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
-                  }`}
-                >
-                  {c}
-                </button>
+                />
               ))}
             </div>
 
-            <div className="pt-2 text-xs font-semibold text-slate-500">Pilih Vokal</div>
-            <div className="grid grid-cols-5 gap-2">
-              {vowels.map((v) => (
-                <button
+            <div className="pt-2 text-xs font-semibold text-slate-500">Pilih Vokal 3D</div>
+            <div className="grid grid-cols-5 gap-2.5">
+              {vowels.map((v, idx) => (
+                <LetterBlockButton
                   key={v}
-                  type="button"
+                  letter={v}
+                  palette="amber"
+                  selected={vow === v}
+                  delaySeconds={idx * 0.22}
                   onClick={() => {
                     setVow(v);
+                    playFeedbackTone('tap', soundEnabled);
                     speakIndonesian(`${cons}${v}`, soundEnabled, 0.85);
                   }}
-                  className={`min-h-[44px] rounded-xl border font-display text-lg font-bold ${
-                    vow === v
-                      ? 'border-emerald-600 bg-emerald-600 text-white'
-                      : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
-                  }`}
-                >
-                  {v}
-                </button>
+                />
               ))}
             </div>
           </div>
@@ -499,14 +516,18 @@ function SyllablesModule({
         </h2>
         <p className="mt-1 text-sm text-slate-600">Petunjuk: {q.clue}</p>
 
-        <div className="mt-6 flex items-center justify-center gap-3 rounded-xl border border-slate-200 bg-slate-50 p-6 font-display text-4xl font-extrabold">
-          <span className="rounded-xl border border-slate-200 bg-white px-5 py-3 text-emerald-700">
-            {q.part1}
-          </span>
-          <span className="text-slate-400">+</span>
-          <span className="rounded-xl border-2 border-dashed border-emerald-400 bg-white px-5 py-3 text-slate-800">
-            {picked ?? '...'}
-          </span>
+        <div className="mt-6 flex items-center justify-center gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-6">
+          <div className="flex h-20 w-20 items-center justify-center rounded-2xl border border-slate-200 bg-white shadow-xs">
+            <Letter3DArtwork text={q.part1} palette="emerald" size="md" delaySeconds={0} />
+          </div>
+          <span className="font-display text-2xl font-bold text-slate-400">+</span>
+          <div className="flex h-20 w-20 items-center justify-center rounded-2xl border-2 border-dashed border-emerald-400 bg-white">
+            {picked ? (
+              <Letter3DArtwork text={picked} palette={picked === q.answer ? 'emerald' : 'rose'} size="md" delaySeconds={0.2} />
+            ) : (
+              <span className="font-display text-3xl font-bold text-slate-400">?</span>
+            )}
+          </div>
         </div>
       </div>
 
@@ -520,23 +541,28 @@ function SyllablesModule({
           />
         </div>
         <div className="grid grid-cols-2 gap-3">
-          {q.options.map((opt) => (
+          {q.options.map((opt, idx) => (
             <button
               key={opt}
               type="button"
               disabled={picked !== null}
               onClick={() => pickSyllable(opt)}
-              className={`min-h-[54px] rounded-xl border font-display text-2xl font-bold transition-colors ${
+              className={`flex min-h-[76px] items-center justify-center rounded-2xl border transition-all ${
                 picked === null
-                  ? 'border-slate-200 bg-white text-slate-900 hover:border-emerald-500'
+                  ? 'border-slate-200 bg-gradient-to-b from-white to-slate-50 shadow-[0_5px_0_0_rgba(148,163,184,0.3)] hover:-translate-y-0.5 hover:border-emerald-500'
                   : opt === q.answer
-                    ? 'border-emerald-500 bg-emerald-50 text-emerald-800'
+                    ? 'border-emerald-500 bg-emerald-50 shadow-[0_4px_0_0_#10b981]'
                     : picked === opt
-                      ? 'border-rose-400 bg-rose-50 text-rose-800'
-                      : 'border-slate-200 bg-white text-slate-400'
+                      ? 'border-rose-400 bg-rose-50'
+                      : 'border-slate-200 bg-white opacity-50'
               }`}
             >
-              {opt}
+              <Letter3DArtwork
+                text={opt}
+                palette={picked !== null && opt === q.answer ? 'emerald' : pickLetterPalette(idx)}
+                size="md"
+                delaySeconds={idx * 0.25}
+              />
             </button>
           ))}
         </div>
